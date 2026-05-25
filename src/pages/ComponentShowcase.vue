@@ -52,6 +52,7 @@ const breadcrumbsExamples = [
     description: 'Automatically collapses long breadcrumb paths',
     separator: 'icon',
     collapsed: true,
+    showReset: true,
     items: [
       { title: 'Home', href: '/' },
       { title: 'Catalog', href: '/' },
@@ -94,6 +95,7 @@ const breadcrumbsExamples = [
                 :items="example.items"
                 :collapsed="example.collapsed"
                 :scroll="example.scroll"
+                :show-reset="example.showReset"
             >
               <template
                   v-if="example.separator === 'icon'"
@@ -110,6 +112,10 @@ const breadcrumbsExamples = [
                 </svg>
               </template>
             </Breadcrumbs>
+            <div
+                v-if="example.scroll"
+                class="b-mobile-preview__fade"
+            />
           </div>
         </div>
       </template>
@@ -154,8 +160,22 @@ const breadcrumbsExamples = [
   }
 }
 .b-mobile-preview {
+  position: relative;
   width: 320px;
   overflow: hidden;
   background: #ffffff;
+  &__fade {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 40px;
+    height: 100%;
+    pointer-events: none;
+    background: linear-gradient(
+            to right,
+            rgba(255, 255, 255, 0),
+            #ffffff
+    );
+  }
 }
 </style>

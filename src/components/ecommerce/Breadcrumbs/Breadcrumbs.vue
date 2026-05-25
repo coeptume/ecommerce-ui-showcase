@@ -1,14 +1,17 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import UiButton from "../../ui/UiButton.vue";
+import { computed, ref, nextTick } from 'vue'
 interface BreadcrumbItem {
   title: string
   href?: string
 }
+const breadcrumbRefs = ref<HTMLElement[]>([])
 const props=defineProps<{
   items: BreadcrumbItem[],
   collapsed?: boolean,
-  activeTitle?: string
-  scroll?: boolean
+  activeTitle?: string,
+  scroll?: boolean,
+  showReset?: boolean
 }>()
 const initialTitle = props.items[props.items.length - 1].title
 const activeTitle = ref(
@@ -18,21 +21,15 @@ const visibleItems = computed(() => {
   if (!props.collapsed || props.items.length <= 4) {
     return props.items
   }
-
   const activeIndex = props.items.findIndex(
       (item) => item.title === activeTitle.value
   )
-
   if (activeIndex === -1) {
     return props.items
   }
-
-  // active near start
   if (activeIndex <= 2) {
     return props.items.slice(0, 3)
   }
-
-  // active near end
   return [
     props.items[0],
     { title: '...' },
@@ -40,9 +37,19 @@ const visibleItems = computed(() => {
     props.items[activeIndex]
   ]
 })
-const handleClick = (title: string) => {
+const handleClick = async (title: string) => {
   if (title === '...') return
   activeTitle.value = title
+  await nextTick()
+  const activeIndex = visibleItems.value.findIndex(
+      (item) => item.title === title
+  )
+  const activeElement = breadcrumbRefs.value[activeIndex]
+  activeElement?.scrollIntoView({
+    behavior: 'smooth',
+    inline: 'center',
+    block: 'nearest'
+  })
 }
 const resetDemo = () => {
   activeTitle.value = initialTitle
@@ -67,6 +74,7 @@ const resetDemo = () => {
                   'b-breadcrumbs__item--dots': item.title === '...'
                 }"
             @click.prevent="handleClick(item.title)"
+            :ref="(el) => { if (el) breadcrumbRefs[index] = el as HTMLElement}"
         >
           <span class="b-breadcrumbs__text">
               {{ item.title }}
@@ -82,13 +90,13 @@ const resetDemo = () => {
         </span>
       </template>
     </nav>
-    <button
-        v-if="collapsed"
-        class="b-breadcrumbs__reset"
-        @click="resetDemo"
+    <UiButton
+    v-if="props.showReset"
+    @click="resetDemo"
+    size="small"
     >
-      Reset demo
-    </button>
+      reset path
+    </UiButton>
   </div>
 </template>
 
@@ -112,24 +120,49 @@ const resetDemo = () => {
     }
   }
   &__item {
+    position: relative;
     display: flex;
     align-items: center;
     gap: 8px;
     flex-shrink: 0;
     text-decoration: none;
     color: #7b7b7b;
-    transition: 0.2s;
+    transition: color 0.2s ease;
+    &:focus-visible {
+      outline: 2px solid #111111;
+      outline-offset: 4px;
+      border-radius: 4px;
+    }
+    &::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 100%;
+      height: 1px;
+      background: currentColor;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.2s ease;
+    }
     &:hover {
       color: #111111;
+      &::after {
+        transform: scaleX(1);
+      }
     }
     &--active {
       color: #111111;
-      text-decoration: underline;
-      text-underline-offset: 4px;
+      &::after {
+        transform: scaleX(1);
+      }
     }
     &--dots {
       pointer-events: none;
       color: #b5b5b5;
+      &::after {
+        display: none;
+      }
     }
   }
   &__text {
@@ -139,19 +172,6 @@ const resetDemo = () => {
     display: flex;
     align-items: center;
     color: #c5c5c5;
-  }
-  &__reset {
-    font-size: 10px;
-    border: none;
-    border-radius: 8px;
-    background: #111111;
-    color: white;
-    padding: 4px 10px;
-    cursor: pointer;
-    transition: 0.2s;
-    &:hover {
-      opacity: 0.8;
-    }
   }
 }
 </style>
