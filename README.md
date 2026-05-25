@@ -1,5 +1,71 @@
-# Vue 3 + TypeScript + Vite
+# Ecommerce UI Showcase
 
-This template should help get you started developing with Vue 3 and TypeScript in Vite. The template uses Vue 3 `<script setup>` SFCs, check out the [script setup docs](https://v3.vuejs.org/api/sfc-script-setup.html#sfc-script-setup) to learn more.
+Frontend UI component showcase for ecommerce interfaces built with Vue 3, TypeScript and SCSS.
 
-Learn more about the recommended Project Setup and IDE Support in the [Vue Docs TypeScript Guide](https://vuejs.org/guide/typescript/overview.html#project-setup).
+## Stack
+
+- Vue 3
+- TypeScript
+- SCSS
+- Vite
+
+## Features
+
+- Reusable UI components
+- Ecommerce-oriented patterns
+- Responsive layouts
+- Component states showcase
+- Mobile UI behaviors
+- Type-safe component architecture
+
+## Components
+
+### Basic UI
+- Button
+- Input
+- Modal
+
+### Ecommerce
+- Breadcrumbs
+- Product Card
+- Quantity Counter
+- Filters
+
+## Current Implementations
+
+### Breadcrumbs
+- Default state
+- Long path
+- Icon separator
+- Mobile horizontal scroll
+- Collapsed path
+
+## Project Structure
+
+```txt
+src/
+  components/
+    ui/
+    ecommerce/
+
+  layouts/
+  pages/
+  data/
+  styles/
+```
+
+## Setup
+
+```bash
+npm install
+npm run dev
+```
+
+## Goals
+
+This project was created to practice:
+- component architecture
+- reusable UI systems
+- TypeScript in Vue 3
+- frontend scalability
+- ecommerce interface patterns
