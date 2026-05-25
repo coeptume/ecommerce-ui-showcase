@@ -25,6 +25,20 @@ const breadcrumbsExamples = [
     ]
   },
   {
+    title: 'Mobile scroll',
+    description:'Mobile horizontal scrolling',
+    separator: 'icon',
+    scroll: true,
+    items: [
+      { title: 'Home', href: '/' },
+      { title: 'Catalog', href: '/' },
+      { title: 'Women', href: '/' },
+      { title: 'Shoes', href: '/' },
+      { title: 'Sneakers', href: '/' },
+      { title: 'Nike' },
+    ]
+  },
+  {
     title: 'Icon separator',
     separator: 'icon',
     items: [
@@ -32,7 +46,21 @@ const breadcrumbsExamples = [
       { title: 'Catalog', href: '/' },
       { title: 'Sneakers' }
     ]
-  }
+  },
+  {
+    title: 'Collapsed path',
+    description: 'Automatically collapses long breadcrumb paths',
+    separator: 'icon',
+    collapsed: true,
+    items: [
+      { title: 'Home', href: '/' },
+      { title: 'Catalog', href: '/' },
+      { title: 'Women', href: '/' },
+      { title: 'Shoes', href: '/' },
+      { title: 'Sneakers', href: '/' },
+      { title: 'Nike' }
+    ]
+  },
 ]
 </script>
 
@@ -54,25 +82,35 @@ const breadcrumbsExamples = [
             class="b-showcase-demo__example"
         >
           <h3>{{ example.title }}</h3>
-          <Breadcrumbs
-              :items="example.items"
-              :separator="example.separator"
+          <div
+          class="b-showcase-demo__description"
           >
-            <template
-                v-if="example.separator === 'icon'"
-                #separator
+            {{example.description}}
+          </div>
+          <div
+              :class="{'b-mobile-preview': example.scroll}"
+          >
+            <Breadcrumbs
+                :items="example.items"
+                :collapsed="example.collapsed"
+                :scroll="example.scroll"
             >
-              <svg width="6" height="10" viewBox="0 0 6 10" fill="none">
-                <path
-                    d="M1 1L5 5L1 9"
-                    stroke="currentColor"
-                    stroke-width="1.5"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                />
-              </svg>
-            </template>
-          </Breadcrumbs>
+              <template
+                  v-if="example.separator === 'icon'"
+                  #separator
+              >
+                <svg width="6" height="10" viewBox="0 0 6 10" fill="none">
+                  <path
+                      d="M1 1L5 5L1 9"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                  />
+                </svg>
+              </template>
+            </Breadcrumbs>
+          </div>
         </div>
       </template>
     </div>
@@ -98,9 +136,26 @@ const breadcrumbsExamples = [
   }
 }
 .b-showcase-demo {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
   border: 1px solid #e5e5e5;
   border-radius: 16px;
   padding: 32px;
   min-height: 500px;
+  &__example {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  &__description {
+    color: #595555;
+    font-size: 15px;
+  }
+}
+.b-mobile-preview {
+  width: 320px;
+  overflow: hidden;
+  background: #ffffff;
 }
 </style>
